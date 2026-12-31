@@ -23,7 +23,15 @@
     pending = false;
     let next = null;
     for (const item of links) {
-      if (item.target.getBoundingClientRect().top <= offset + 24) next = item;
+      if (item.target.getBoundingClientRect().top <= offset + 48) next = item;
+    }
+    const selectedHash = decodeHash(location.hash);
+    if (selectedHash && scrollY + innerHeight >= root.scrollHeight - 4) {
+      const selected = links.find(item => item.target.id === selectedHash);
+      if (selected) {
+        const top = selected.target.getBoundingClientRect().top;
+        if (top >= offset - 24 && top < innerHeight - 40) next = selected;
+      }
     }
     if (next === active) return;
     if (active) active.link.removeAttribute("aria-current");
@@ -43,6 +51,7 @@
   schedule();
   addEventListener("scroll", schedule, {passive:true});
   addEventListener("resize", resized, {passive:true});
+  addEventListener("hashchange", schedule, {passive:true});
   if (typeof ResizeObserver !== "undefined") {
     const observer = new ResizeObserver(resized);
     observer.observe(header);
