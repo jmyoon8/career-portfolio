@@ -2,7 +2,13 @@
   "use strict";
   const header = document.querySelector("body > header");
   const nav = document.querySelector("[data-page-nav]");
-  if (!header || !nav) return;
+  if (!header) return;
+  if (!nav) {
+    const sizeHeader = () => document.documentElement.style.setProperty("--anchor-offset", Math.ceil(header.getBoundingClientRect().height + 12) + "px");
+    sizeHeader(); addEventListener("resize", sizeHeader, {passive:true});
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(sizeHeader).observe(header);
+    return;
+  }
   const root = document.documentElement;
   function decodeHash(hash) { try { return decodeURIComponent(hash.slice(1)); } catch { return ""; } }
   const links = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
