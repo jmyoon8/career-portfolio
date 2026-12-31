@@ -1,0 +1,107 @@
+/* Career portfolio shared UI layer. Preserve content and previous print/responsive semantics. */
+:root{--max:1160px;--site-header-height:68px;--page-nav-height:54px;--anchor-offset:136px}
+html{scroll-behavior:auto;scroll-padding-top:var(--anchor-offset)}
+body{line-height:1.68}
+header{z-index:30;background:var(--paper);box-shadow:0 1px 0 #162b3808}
+header .navlinks{gap:6px}
+header .navlinks a{min-height:44px;padding:0 11px;border-radius:4px;white-space:nowrap}
+header .navlinks a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+header .navlinks a:hover{background:#e7eeec;text-decoration:none}
+header .brand{gap:10px}
+.skip{z-index:100}
+.hero{padding:64px 0 42px;gap:48px}
+.doc-intro{padding:44px 0 26px}
+.doc-intro h1{line-height:1.15}
+.doc-intro .lead{line-height:1.65}
+.doc-intro .actions,.hero .actions{margin-top:21px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.secthead{gap:20px;margin-bottom:25px}
+.secthead h2,.section-title,.detail-group h2{line-height:1.2;letter-spacing:-.035em}
+.secthead p,.group-summary{line-height:1.65}
+.button{border-radius:5px;min-height:46px}
+.button.primary:hover{background:#25414e;color:white;border-color:#25414e}
+.page-nav{display:flex;align-items:center;gap:4px;position:sticky;top:var(--site-header-height);z-index:20;background:var(--paper);padding:6px 0;border-block:1px solid var(--line);margin:0 0 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap}
+.page-nav-label{font-size:12px;font-weight:700;color:var(--muted);padding:0 12px 0 0;flex:none}
+.page-nav a{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;padding:0 13px;min-height:40px;font-size:13px;color:var(--muted);font-weight:700;line-height:1.3;border-radius:4px;text-decoration:none}
+.page-nav a:hover{background:#e7eeec;color:var(--ink)}
+.page-nav a[aria-current="location"]{background:var(--ink);color:#fff}
+.page-nav a:focus-visible,.case-directory a:focus-visible,.company-directory a:focus-visible{outline-offset:-3px}
+.nav-count{min-width:21px;padding:2px 4px;font-size:11px;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent);background:#deebe7;border-radius:10px}
+.page-nav a[aria-current="location"] .nav-count{color:var(--ink);background:#e1ebe8}
+.page-nav-marker{height:0;overflow:hidden}
+.page-nav-marker:focus,h3[tabindex="-1"]:focus{outline:none}
+.resume-overview{margin:20px 0 28px;gap:14px}
+.resume-summary article{border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 17px;background:#fff;border-radius:3px}
+.resume-summary h2{font-size:17px;line-height:1.4}
+.resume-summary p{line-height:1.62}
+.intro-section-heading{margin-bottom:19px;padding-bottom:15px}
+.self-intro-structured .intro-opening{padding-bottom:16px}
+.self-intro-structured .growth-path{padding:16px 0 4px;margin-bottom:20px}
+.growth-stages>li{border-radius:4px;padding:16px}
+.intro-block{grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:26px;padding:20px 0}
+.intro-number{font-size:13px}
+.intro-label h3{line-height:1.35}
+.self-intro-structured .self-philosophy{margin:8px 0 20px;border-radius:3px;padding:22px 26px}
+.intro-body li,.self-philosophy li{margin:5px 0}
+.metrics{border-radius:4px;overflow:hidden}
+.metric{padding:24px 21px}
+.impact{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px;box-shadow:0 8px 24px #20383c08}
+.career{gap:32px}
+.side{background:#fff;border:1px solid var(--line);border-radius:4px;padding:21px 18px;min-width:0}
+.side ul{margin-bottom:15px}
+.side li{padding:4px 0}
+.company-directory{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.company-directory a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;background:#e6efeb;color:var(--accent);font-weight:700;font-size:12px;border-radius:4px}
+.company-directory a:hover{background:var(--accent);color:#fff;text-decoration:none}
+.job,.resume-main .job{padding:21px 0}
+.job-head{padding:0 0 5px}
+.job-head h3{font-size:22px;line-height:1.4}
+.job-role-summary{margin:4px 0 13px;line-height:1.65}
+.job .job-role-list,.resume-main .job .job-role-list{list-style:none;padding:0;margin:0}
+.job .job-role-list li,.resume-main .job .job-role-list li{display:grid;grid-template-columns:minmax(132px,190px) minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;margin:0;border-top:1px solid #dfe7e7}
+.job-role-list li:first-child{border-top:0}
+.job-role-list li strong{font-size:14px;line-height:1.5;color:var(--ink)}
+.job-role-list li span{font-size:14px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.project-grid{gap:18px}
+.case{display:flex;flex-direction:column;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:24px}
+.case h3{text-wrap:normal;line-height:1.35}
+.case-card-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;margin-top:auto;padding:9px 0 0;border-top:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:700;text-decoration:none}
+.case-card-link:hover{text-decoration:underline}
+.case-card-link span{font-size:17px}
+.case .tech+.case-card-link{border-top:0;padding-top:5px}
+.detail-group{padding:37px 0 16px}
+.detail-group .heading-copy{margin-bottom:17px}
+.detail-group .eyebrow{margin:0 0 7px;color:var(--accent);font-size:12px}
+.case-directory{background:white;border:1px solid var(--line);border-radius:4px;margin:0 0 16px}
+.case-directory summary{display:list-item;cursor:pointer;padding:13px 16px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink)}
+.case-directory summary::marker{color:var(--accent)}
+.case-directory summary span{color:var(--muted);font-size:12px;font-weight:600;margin-left:8px}
+.case-directory[open] summary{border-bottom:1px solid var(--line)}
+.case-directory ol{list-style:none;padding:8px 12px 12px;display:grid;gap:3px 12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.case-directory a{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:14px;line-height:1.45;min-height:42px;padding:8px 10px;border-radius:4px;overflow-wrap:anywhere}
+.case-directory a:hover{background:var(--accent-soft);text-decoration:none}
+.case-directory a span{color:var(--accent);flex:none}
+.detail-case{grid-template-columns:minmax(200px,242px) minmax(0,1fr);gap:27px;background:white;border:1px solid var(--line);border-radius:4px;padding:25px;margin:14px 0;min-width:0}
+.detail-case>div:first-child{min-width:0}
+.detail-case h3{text-wrap:normal;font-size:23px;line-height:1.34;letter-spacing:-.032em}
+.detail-case .case-label{font-size:12px;line-height:1.5;margin:0 0 10px}
+.detail-body>p{font-size:15px;line-height:1.72}
+.detail-body ul{line-height:1.7}
+.detail-body h4{margin:16px 0 6px}
+.detail-case:has(h3:target),.detail-case:target,.job:target{border-color:var(--accent)}
+.detail-case .process{margin:18px 0;gap:7px}
+.process li{border-radius:3px;padding:10px 12px}
+.detail-case .process li{flex-basis:105px}
+.evidence{background:#e8f0ed;border-radius:0 4px 4px 0}
+.stack{line-height:1.6}
+.detail-figures img{height:auto;aspect-ratio:4/3;object-fit:contain}
+.collab{gap:16px}
+.collab article{padding:20px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px}
+.collab h3{line-height:1.4}
+.collab p{line-height:1.7}
+.contact{border-radius:4px}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1000px){.detail-case{grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:22px;padding:22px}.case{padding:20px}.career{gap:24px}.job .job-role-list li,.resume-main .job .job-role-list li{grid-template-columns:minmax(115px,155px) minmax(0,1fr);gap:10px}}
+@media(max-width:800px){:root{--anchor-offset:134px}.wrap{width:min(calc(100% - 38px),var(--max))}.hero{padding:37px 0 26px;gap:24px}.doc-intro{padding:35px 0 19px}.doc-intro .lead{font-size:16px}.page-nav-label{display:none}.page-nav{gap:3px}.page-nav a{padding:0 10px;font-size:13px}.detail-case{grid-template-columns:minmax(0,1fr);gap:15px;padding:20px}.detail-case h3{font-size:22px}.detail-case>div:first-child{border-bottom:1px solid var(--line);padding-bottom:12px}.career,.resume-main .career{grid-template-columns:minmax(0,1fr);gap:22px}.side{padding:18px 16px}.job .job-role-list li,.resume-main .job .job-role-list li{grid-template-columns:minmax(0,1fr);gap:5px;padding:10px 0}.intro-block{grid-template-columns:minmax(0,1fr);gap:10px}.intro-label{flex-direction:row;align-items:baseline;gap:10px}.collab{grid-template-columns:1fr;gap:12px}.collab article{padding:17px}.case-directory ol{grid-template-columns:1fr}.detail-group{padding:30px 0 12px}.detail-figures img{aspect-ratio:auto}.project-grid{gap:14px}section{padding:34px 0}.growth-stages{grid-template-columns:1fr}.metric{padding:18px}}
+@media(max-width:520px){:root{--anchor-offset:160px}.wrap{width:calc(100% - 32px)}header .navlinks{justify-content:space-between;gap:1px}header .navlinks a,header .navlinks a:last-child{font-size:12px;padding:0 5px;min-height:42px}.page-nav{margin:0 -3px 6px;padding:4px 3px}.page-nav a{min-height:42px;padding:0 9px;flex:none}.doc-intro .actions,.hero .actions{gap:8px}.button{min-height:44px;padding:10px 14px;font-size:13px}.self-intro-structured .self-philosophy{padding:17px 16px}.detail-case{padding:16px;margin:12px 0}.detail-case .process li{flex-basis:108px}.case{padding:18px}.company-directory{gap:5px}.company-directory a{min-height:39px}.case-directory summary{padding:12px}.case-directory ol{padding:5px 8px 8px}.case-directory a{min-height:44px}.contact{padding:24px;align-items:flex-start}.resume-summary article{padding:14px}.resume-overview{margin:15px 0 20px}}
+@media print{html{scroll-padding-top:0}.page-nav,.case-directory,.case-card-link,.company-directory,.page-nav-marker{display:none!important}header{display:none!important}.wrap{width:100%}.doc-intro,.hero{padding:10px 0 18px}.hero{grid-template-columns:1fr 1fr;gap:16px}section,.detail-group{padding:16px 0}.secthead{margin-bottom:15px}.side{border:0;background:none;padding:0}.job,.resume-main .job{padding:8px 0}.job .job-role-list li,.resume-main .job .job-role-list li{grid-template-columns:130px minmax(0,1fr);gap:8px;padding:4px 0}.job-role-list li strong,.job-role-list li span{font-size:10px;line-height:1.45}.resume-summary article,.case,.detail-case,.collab article{box-shadow:none;padding:12px}.detail-case{display:block;break-inside:avoid;margin:8px 0}.detail-case h3{font-size:16px}.detail-case .case-label{margin-bottom:4px}.detail-case>div:first-child{padding-bottom:5px;border:0}.detail-body p,.detail-body ul{font-size:11px}.detail-body h4{font-size:11px}.detail-case .process{margin:7px 0}.process li{padding:5px 7px}.detail-figures img{max-height:220px;object-fit:contain;aspect-ratio:auto}.intro-block{grid-template-columns:120px 1fr;gap:10px;padding:7px 0}.growth-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.growth-stages>li{padding:6px}.self-intro-structured .self-philosophy{padding:8px 10px;margin:5px 0 8px}.intro-section-heading{margin-bottom:8px;padding-bottom:7px}.collab{grid-template-columns:repeat(3,minmax(0,1fr))}.collab p{font-size:11px}footer{display:none}}
